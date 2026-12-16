@@ -398,6 +398,8 @@ def race_window(grid, start, end):
 
     pygame.quit()
 
+    input("\nPress Enter to return to the main menu...")
+
 
 # ---------------- MAIN ---------------- #
 

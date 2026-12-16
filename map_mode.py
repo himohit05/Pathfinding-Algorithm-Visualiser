@@ -49,7 +49,7 @@ def main():
 
     print("Loading map...")
 
-    G = ox.graph_from_xml("map.osm")
+    G = ox.graph_from_xml(os.path.join(BASE_DIR, "map.osm"))
     G = nx.Graph(G)
 
     print("Nodes:", len(G.nodes))
@@ -169,13 +169,13 @@ def main():
     # WAIT FOR FILE
     # ------------------------------
 
-    while not os.path.exists("points.json"):
+    while not os.path.exists(points_file):
         print("Waiting for points.json...")
         time.sleep(2)
 
     print("File detected!")
 
-    with open("points.json") as f:
+    with open(points_file) as f:
         data = json.load(f)
 
     lat1, lon1 = data["start"]
@@ -269,7 +269,7 @@ def main():
     # SAVE
     # ------------------------------
 
-    with open("dijkstra_exploration.json", "w") as f:
+    with open(os.path.join(BASE_DIR, "dijkstra_exploration.json"), "w") as f:
         json.dump({
             "explored": d_explored,
             "path": d_path_coords,
@@ -278,7 +278,7 @@ def main():
             "time": end_d - start_d
         }, f)
 
-    with open("astar_exploration.json", "w") as f:
+    with open(os.path.join(BASE_DIR, "astar_exploration.json"), "w") as f:
         json.dump({
             "explored": a_explored,
             "path": a_path_coords,
@@ -287,8 +287,8 @@ def main():
             "time": end_a - start_a
         }, f)
 
-    # BFS
-    with open("bfs_exploration.json", "w") as f:
+
+    with open(os.path.join(BASE_DIR, "bfs_exploration.json"), "w") as f:
         json.dump({
             "explored": bfs_explored,
             "path": bfs_path_coords,
@@ -297,8 +297,8 @@ def main():
             "time": end_bfs - start_bfs
         }, f)
 
-    # DFS
-    with open("dfs_exploration.json", "w") as f:
+
+    with open(os.path.join(BASE_DIR, "dfs_exploration.json"), "w") as f:
         json.dump({
             "explored": dfs_explored,
             "path": dfs_path_coords,
@@ -307,8 +307,8 @@ def main():
             "time": end_dfs - start_dfs
         }, f)
 
-    # Greedy
-    with open("greedy_exploration.json", "w") as f:
+
+    with open(os.path.join(BASE_DIR, "greedy_exploration.json"), "w") as f:
         json.dump({
             "explored": g_explored,
             "path": g_path_coords,
@@ -317,8 +317,8 @@ def main():
             "time": end_g - start_g
         }, f)
 
-    # Bellman-Ford
-    with open("bidirectional_exploration.json", "w") as f:
+
+    with open(os.path.join(BASE_DIR, "bidirectional_exploration.json"), "w") as f:
         json.dump({
             "explored": bd_explored,
             "path": bd_path_coords,
@@ -337,6 +337,10 @@ def main():
 
     print("\nDone! Server is running.")
     print("Open: http://localhost:1000/race.html")
+
+    input("\nPress Enter to return to the main menu...")
+    server.shutdown()
+    server.server_close()
 
 
 if __name__ == "__main__":
