@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<meta charset="utf-8"/>
+<title>BFS Animation</title>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<style>
+#map{
+height:100vh;
+}
+</style>
+
+</head>
+
+<body>
+
+<div id="map"></div>
+
+<script>
+
+var map = L.map('map').setView([26.9124,75.7873],13);
+
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
+maxZoom:19
+}).addTo(map);
+
+fetch("bfs_exploration.json?v=" + new Date().getTime())
+.then(res => res.json())
+.then(data => {
+
+let explored = data.explored;
+let path = data.path;
+let time_taken = data.time;
+
+L.marker(data.start).addTo(map).bindPopup("Start");
+L.marker(data.end).addTo(map).bindPopup("Destination");
+
+let i = 0;
+
+function animate(){
+
+    for(let j = 0; j < 100 && i < explored.length; j++){
+
+        L.polyline(explored[i],{
+            color:"#C900FF",
+            weight:2,
+            opacity:0.6
+        }).addTo(map);
+
+        i++;
+    }
+
+    if(i < explored.length){
+
+        setTimeout(animate,1);
+    }
+
+    else{
+
+        L.polyline(path,{
+            color:"#000000",
+            weight:6
+        }).addTo(map);
+
+    }
+
+}
+
+let timeBox = document.createElement("div");
+
+timeBox.innerHTML = `BFS: ${time_taken.toFixed(4)}s`;
+
+timeBox.style.position = "absolute";
+timeBox.style.top = "10px";
+timeBox.style.right = "10px";
+timeBox.style.background = "white";
+timeBox.style.padding = "6px 12px";
+timeBox.style.borderRadius = "6px";
+timeBox.style.boxShadow = "0 2px 6px rgba(0,0,0,0.3)";
+timeBox.style.fontWeight = "bold";
+timeBox.style.zIndex = "1000";
+
+document.body.appendChild(timeBox);
+
+
+animate();
+
+});
+
+
+
+</script>
+
+</body>
+</html>

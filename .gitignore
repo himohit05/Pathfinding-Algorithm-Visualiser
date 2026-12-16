@@ -1,0 +1,44 @@
+
+# Python cache files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# Generated Map Mode files
+points.json
+select_points.html
+
+# Generated algorithm results
+dijkstra_exploration.json
+astar_exploration.json
+bfs_exploration.json
+dfs_exploration.json
+greedy_exploration.json
+bidirectional_exploration.json
+
+# Environment variables and secrets
+.env
+.env.*
+
+# IDE settings
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+
+# Build artifacts
+build/
+dist/
+*.egg-info/
